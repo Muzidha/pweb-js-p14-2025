@@ -1,0 +1,472 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --manga-black: #1C2526;
+  --manga-red: #FF2E2E;
+  --paper-white: #F5F5F5;
+  --highlight-yellow: #FFD700;
+  --border-dark: #1C2526;
+}
+
+body {
+  font-family: "Anime Ace", "Komika", sans-serif;
+  background: var(--paper-white);
+  min-height: 100vh;
+  color: var(--manga-black);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('manga-panel.png') repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes speedLines {
+  0% { background-position: 0 0; }
+  100% { background-position: 100vw 0; }
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-card {
+  background: var(--paper-white);
+  border: 3px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 50px;
+  box-shadow: 5px 5px 0 var(--border-dark);
+  width: 100%;
+  max-width: 550px;
+  position: relative;
+  overflow: visible;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 46, 46, 0.3), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.login-card:hover::before {
+  left: 100%;
+}
+
+.login-card h1 {
+  color: var(--manga-red);
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 48px;
+  font-weight: 900;
+  font-family: "Manga Temple", sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 var(--manga-black), -2px -2px 0 var(--manga-black);
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtitle */
+.login-card p {
+  text-align: center;
+  color: var(--manga-black);
+  font-size: 16px;
+  margin-bottom: 30px;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  text-shadow: 1px 1px 0 var(--manga-red);
+}
+
+/* Login Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+/* Manga-Style Labels */
+.form-group label {
+  font-weight: 700;
+  color: var(--manga-red);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 1px 1px 0 var(--manga-black);
+}
+
+.form-group label::before {
+  content: "✨";
+  font-size: 18px;
+}
+
+.form-group:nth-child(2) label::before {
+  content: "🔒";
+}
+
+/* Manga-Style Input Fields */
+.form-group input {
+  padding: 16px 20px;
+  background: var(--paper-white);
+  border: 3px solid var(--border-dark);
+  border-radius: 8px;
+  font-size: 16px;
+  color: var(--manga-black);
+  transition: all 0.3s ease;
+}
+
+.form-group input:hover {
+  border-color: var(--manga-red);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--manga-red);
+  box-shadow: 3px 3px 0 var(--manga-red);
+}
+
+.form-group input::placeholder {
+  color: #666666;
+}
+
+.btn {
+  padding: 14px 24px;
+  border: 3px solid var(--border-dark);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--border-dark);
+}
+
+.btn::before {
+  content: "ZAP!";
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  color: var(--highlight-yellow);
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 0 var(--manga-black);
+  transform: translateY(-50%);
+  transition: left 0.3s;
+}
+
+.btn-primary {
+  background: var(--manga-red);
+  color: var(--paper-white);
+}
+
+.btn-primary:hover {
+  background: var(--highlight-yellow);
+  color: var(--manga-black);
+  box-shadow: 5px 5px 0 var(--border-dark);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover::before {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: #666666;
+  color: var(--paper-white);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--paper-white);
+  color: var(--manga-black);
+}
+
+.btn-secondary:hover {
+  background: var(--highlight-yellow);
+  color: var(--manga-black);
+  box-shadow: 5px 5px 0 var(--border-dark);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:hover::before {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.message {
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  animation: slideIn 0.5s ease;
+  /* Add full-screen properties */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex; /* Use flex to center content */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure it’s above other elements */
+  background: rgba(245, 245, 245, 0.9); /* Semi-transparent background */
+}
+
+.message.success {
+  background: rgba(255, 215, 0, 0.9); /* Adjusted for full-screen */
+  color: var(--manga-black);
+  border: none; /* Remove border for full-screen effect */
+}
+
+.message.error {
+  background: rgba(255, 46, 46, 0.9); /* Adjusted for full-screen */
+  color: var(--paper-white);
+  border: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.demo-credentials {
+  margin-top: 40px;
+  padding: 28px;
+  background: var(--paper-white);
+  border: 3px solid var(--border-dark);
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 var(--border-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.demo-credentials::before {
+  content: "📜 Demo Info";
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--manga-red);
+  padding: 4px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--paper-white);
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 var(--manga-black);
+}
+
+.demo-credentials p {
+  margin-bottom: 12px;
+  color: var(--manga-black);
+  line-height: 1.6;
+}
+
+.demo-credentials strong {
+  color: var(--manga-red);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 var(--manga-black);
+}
+
+.demo-credentials code {
+  background: rgba(255, 46, 46, 0.1);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: "Courier New", monospace;
+  color: var(--manga-red);
+  border: 1px solid rgba(255, 46, 46, 0.2);
+  font-weight: 600;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+/* Stars Container */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Individual Star */
+.star {
+  position: absolute;
+  font-size: 20px;
+  color: var(--highlight-yellow, #FFD700);
+  text-shadow: 1px 1px 0 var(--manga-black, #1C2526);
+  animation: twinkle 6s infinite linear;
+}
+
+/* Twinkle Animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Shooting Star Animation (unchanged) */
+.shooting-star {
+  position: absolute;
+  font-size: 40px;
+  color: var(--highlight-yellow, #FFD700);
+  text-shadow: 1px 1px 0 var(--manga-black, #1C2526);
+  animation: shoot 3s infinite ease-in;
+}
+
+.shooting-star:nth-child(1) {
+  top: 20%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(1)::before {
+  content: "🍣";
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: -100px;
+  animation-delay: 1s;
+}
+
+.shooting-star:nth-child(2)::before {
+  content: "🍜";
+}
+
+.shooting-star:nth-child(3) {
+  top: 50%;
+  left: -100px;
+  animation-delay: 2s;
+}
+
+.shooting-star:nth-child(3)::before {
+  content: "🍱";
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(50vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .login-card { 
+    padding: 30px 25px; 
+    max-width: 95%; 
+    border-radius: 10px;
+  }
+  .login-card h1 { 
+    font-size: 36px; 
+    letter-spacing: 1px;
+  }
+  .btn { 
+    padding: 12px 20px; 
+    font-size: 13px; 
+  }
+  .demo-credentials { 
+    padding: 20px; 
+    font-size: 13px; 
+  }
+  .register-container {
+    width: 90%;
+    padding: 30px 25px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .login-card { 
+    max-width: 85%; 
+    padding: 40px;
+  }
+  .login-card h1 { 
+    font-size: 42px; 
+  }
+  .register-container {
+    width: 70%;
+  }
+}
+
+@media (min-width: 1025px) {
+  .login-card { 
+    max-width: 550px; 
+  }
+  .register-container {
+    width: 450px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body::before,
+  body::after,
+  .login-card::before,
+  .login-card::after {
+    display: none;
+  }
+}
